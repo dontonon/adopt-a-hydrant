@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪦 Protocol Graveyard - RIP Your Bags</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="fog"></div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🪦 PROTOCOL GRAVEYARD</h1>
+            <p class="subtitle">Where dead protocols and your bags rest in pieces</p>
+        </header>
+
+        <!-- Add Grave Form -->
+        <section class="add-grave-section">
+            <button class="toggle-form-btn" id="toggleFormBtn">+ ADD A GRAVE</button>
+
+            <div class="form-container" id="formContainer">
+                <h2 class="form-title">💀 Immortalize Your L</h2>
+                <form id="graveForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="protocolName">Protocol Name *</label>
+                            <input type="text" id="protocolName" placeholder="e.g., Luna Classic" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfDeath">Date of Death *</label>
+                            <input type="date" id="dateOfDeath" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="entryPrice">Entry Price ($)</label>
+                            <input type="number" id="entryPrice" step="0.01" placeholder="119.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="exitPrice">Exit Price ($)</label>
+                            <input type="number" id="exitPrice" step="0.01" placeholder="0.0001">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="causeOfDeath">Cause of Death *</label>
+                        <select id="causeOfDeath" required>
+                            <option value="">Select a cause...</option>
+                            <option value="Rug Pull">🏃 Rug Pull</option>
+                            <option value="Ponzinomics">📉 Ponzinomics Collapse</option>
+                            <option value="Smart Contract Exploit">🐛 Smart Contract Exploit</option>
+                            <option value="Death Spiral">🌀 Death Spiral</option>
+                            <option value="SEC Investigation">👮 SEC Investigation</option>
+                            <option value="Founder Disappeared">👻 Founder Disappeared</option>
+                            <option value="Oracle Manipulation">🔮 Oracle Manipulation</option>
+                            <option value="Bank Run">🏦 Bank Run</option>
+                            <option value="General Incompetence">🤡 General Incompetence</option>
+                            <option value="Market Crash">💥 Market Crash</option>
+                            <option value="Other">☠️ Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="epitaph">Epitaph (Optional)</label>
+                        <textarea id="epitaph" rows="3" placeholder="Last words? Cope? Lessons learned?"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">⚰️ LAY TO REST</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-value" id="totalGraves">0</span>
+                <span class="stat-label">Total Graves</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="totalLoss">$0</span>
+                <span class="stat-label">Community Loss</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" id="rugPullCount">0</span>
+                <span class="stat-label">Rug Pulls</span>
+            </div>
+        </div>
+
+        <!-- Graveyard Grid -->
+        <section class="graveyard">
+            <h2 class="section-title">💀 THE FALLEN 💀</h2>
+            <div class="graves-grid" id="gravesGrid">
+                <!-- Graves will be inserted here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="share-card" id="shareCard">
+                <div class="share-card-header">
+                    <h3>🪦 PROTOCOL GRAVEYARD</h3>
+                </div>
+                <div class="share-card-body">
+                    <h2 id="shareProtocolName"></h2>
+                    <p class="share-dates">
+                        <span id="shareDeathDate"></span>
+                    </p>
+                    <div class="share-prices">
+                        <div class="price-box">
+                            <span class="price-label">Entry</span>
+                            <span class="price-value" id="shareEntryPrice">$0.00</span>
+                        </div>
+                        <div class="arrow">→</div>
+                        <div class="price-box">
+                            <span class="price-label">Exit</span>
+                            <span class="price-value exit" id="shareExitPrice">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="share-loss" id="shareLoss"></div>
+                    <div class="share-cause" id="shareCause"></div>
+                    <p class="share-epitaph" id="shareEpitaph"></p>
+                </div>
+                <div class="share-card-footer">
+                    <p>graveyard.lol</p>
+                </div>
+            </div>
+            <button class="download-btn" id="downloadBtn">📸 Download Card</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
